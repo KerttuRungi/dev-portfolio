@@ -1,0 +1,29 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+@theme {
+  --font-sans: "Inter Variable", "Inter", sans-serif;
+
+  --color-woodsmoke: #07080a;
+  --color-au-chico: #935661;
+  --color-coral-reef: #c6baa3;
+  --color-ecru-white: #f0eadc;
+  --color-soya-bean: #5e554a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+  }
+
+  body {
+    @apply bg-ecru-white font-sans text-woodsmoke antialiased;
+  }
+}
+
+/* Used by both the hero headline and the project counters */
+@utility display-text {
+  font-weight: 900;
+  text-transform: uppercase;
+}
