@@ -9,10 +9,10 @@ export default function Projects() {
       <ul className="mt-16 grid grid-cols-1 gap-x-14 gap-y-16 px-10 sm:grid-cols-2 lg:grid-cols-4">
         {projects.map((project, i) => (
           <ProjectCard
-            key={i}
+            key={project.slug}
             {...project}
             delay={i * 150}
-            direction={i % 2 === 0 ? 'left' : 'right'}
+            direction="left"
           />
         ))}
       </ul>

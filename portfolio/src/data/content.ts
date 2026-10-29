@@ -1,31 +1,109 @@
 export const navLinks = [
-  { label: 'Contents', href: '#top' },
-  { label: 'Profile', href: '#profile' },
-  { label: 'Work', href: '#work' },
-  { label: 'Stack', href: '#stack' },
-  { label: 'Hire me', href: '#contact' },
-]
+  { label: "Contents", href: "/#top" },
+  { label: "Profile", href: "/#profile" },
+  { label: "Work", href: "/#work" },
+  { label: "Stack", href: "/#stack" },
+  { label: "Hire me", href: "/#contact" },
+];
+
+export const email = "kerttu.rungi@gmail.com";
+
+export const socials = [
+  { label: "GitHub", href: "https://github.com/KerttuRungi" },
+  // Placeholder profile URL, to be replaced
+  { label: "LinkedIn", href: "https://www.linkedin.com/" },
+];
 
 export const projectStats = [
-  { count: '01', label: 'projects' },
-  { count: '02', label: 'projects' },
-  { count: '03', label: 'projects' },
-  { count: '04', label: 'projects' },
-]
+  { count: "01", label: "projects" },
+  { count: "02", label: "projects" },
+  { count: "03", label: "projects" },
+  { count: "04", label: "projects" },
+];
 
 // Placeholder copy, to be replaced
 export const about =
-  'I am a full-stack web developer who enjoys turning rough ideas into reliable, well-crafted products. I care about clean interfaces, maintainable code and the details that make software pleasant to use.'
+  "I am a full-stack web developer who enjoys turning rough ideas into reliable, well-crafted products. I care about clean interfaces, maintainable code and the details that make software pleasant to use.";
 
 export const career = [
-  { role: 'Full-stack developer', company: 'Company name', period: '2024 — now' },
-  { role: 'Web developer', company: 'Company name', period: '2022 — 2024' },
-  { role: 'Junior developer', company: 'Company name', period: '2020 — 2022' },
-]
+  {
+    role: "Full-stack developer",
+    company: "Company name",
+    period: "2024 — now",
+  },
+  { role: "Web developer", company: "Company name", period: "2022 — 2024" },
+  { role: "Junior developer", company: "Company name", period: "2020 — 2022" },
+];
 
-export const projects = [
-  { title: 'Tideline', year: '2026' },
-  { title: 'Tideline', year: '2026' },
-  { title: 'Tideline', year: '2026' },
-  { title: 'Tideline', year: '2026' },
-]
+export type Project = {
+  slug: string;
+  title: string;
+  year: string;
+  description: string;
+  tech: string[];
+  details: string[];
+  repo: string;
+};
+
+export const projects: Project[] = [
+  {
+    slug: "overwatch-stats",
+    title: "Overwatch Stats",
+    year: "2026",
+    description:
+      "Full-stack app for collecting and comparing Overwatch player profiles pulled from the public OverFast API.",
+    tech: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "FastAPI",
+      "SQLModel",
+      "Alembic",
+      "PostgreSQL",
+      "GitHub Actions",
+    ],
+    details: [
+      "Search for a player by BattleTag (username-1234) and fetch their profile through the backend.",
+      "Add players to, remove them from, and list a comparison list stored in the database.",
+      "A backend proxy exposes a player stats summary endpoint.",
+      "GitHub Actions runs pytest for the backend and a build for the frontend.",
+    ],
+    repo: "https://github.com/KerttuRungi/overwatch-stats",
+  },
+  {
+    slug: "outfit-rating-application",
+    title: "Outfit Rating Application",
+    year: "2025",
+    description:
+      "Thesis project where users share outfit posts with images and rate each other's looks.",
+    tech: [
+      "ASP.NET Core",
+      ".NET 8",
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "SQL Server",
+      "Entity Framework Core",
+      "Jest",
+    ],
+    details: [
+      "Create outfit posts with images, a title, a description and a style filter.",
+      "Rate outfits on a 1-5 star scale and browse posts from all users.",
+      "Profile page with your own posts and average rating.",
+      "Registration and login with ASP.NET Identity and cookie sessions; rate limiting on the API.",
+    ],
+    repo: "https://github.com/KerttuRungi/outfit-rating-application",
+  },
+  {
+    slug: "recipe-blog",
+    title: "RecipeBlog",
+    year: "2025",
+    description: "A recipe API and website, built together with a teammate.",
+    tech: ["Node.js", "npm", "REST API"],
+    details: [
+      "Split into a backend-api and a frontend-site.",
+      "The API serves recipes to the site and runs locally on port 9090.",
+    ],
+    repo: "https://github.com/KerttuRungi/RecipeBlog",
+  },
+];

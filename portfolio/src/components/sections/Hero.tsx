@@ -1,8 +1,11 @@
-import Reveal from '../ui/Reveal'
+import Reveal from "../ui/Reveal";
 
 export default function Hero() {
   return (
-    <section id="top" className="flex flex-1 flex-col justify-center overflow-hidden pb-6 pt-24 md:pt-32">
+    <section
+      id="top"
+      className="flex flex-1 flex-col justify-center overflow-hidden pb-6 pt-24 md:pt-32"
+    >
       <div className="relative">
         {/* sits above the headline so neither text gets covered or cut off */}
         <div className="pointer-events-none absolute left-7 top-[40%] z-10 hidden -translate-y-1/2 md:block">
@@ -24,5 +27,5 @@ export default function Hero() {
         </Reveal>
       </div>
     </section>
-  )
+  );
 }
