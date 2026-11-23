@@ -9,6 +9,9 @@
   --color-coral-reef: #c6baa3;
   --color-ecru-white: #f0eadc;
   --color-soya-bean: #5e554a;
+  --color-pink-lace: #e7c5d3;
+  --color-tuatara: #2f2f2d;
+  --color-timeline-line: #d9d9d9;
 }
 
 @layer base {
@@ -18,7 +21,7 @@
   }
 
   body {
-    @apply bg-ecru-white font-sans text-woodsmoke antialiased;
+    @apply bg-woodsmoke font-sans text-pink-lace antialiased;
   }
 }
 

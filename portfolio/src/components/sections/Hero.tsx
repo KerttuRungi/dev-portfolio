@@ -12,7 +12,7 @@ export default function Hero() {
           <Reveal direction="left" delay={300}>
             <span
               aria-hidden="true"
-              className="display-text whitespace-nowrap text-[clamp(32px,3.8vw,73.6px)] leading-none tracking-[-0.03em] text-transparent [-webkit-text-stroke:1px_var(--color-au-chico)]"
+              className="display-text whitespace-nowrap text-[clamp(32px,3.8vw,73.6px)] leading-none tracking-[-0.03em] text-transparent [-webkit-text-stroke:1px_var(--color-tuatara)]"
             >
               Kerttu Rungi
             </span>

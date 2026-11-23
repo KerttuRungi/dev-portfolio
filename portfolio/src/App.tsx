@@ -6,6 +6,7 @@ import About from './components/sections/About'
 import Hero from './components/sections/Hero'
 import ProjectStats from './components/sections/ProjectStats'
 import Projects from './components/sections/Projects'
+import TechStack from './components/sections/TechStack'
 import ProjectPage from './pages/ProjectPage'
 
 function Home() {
@@ -16,6 +17,7 @@ function Home() {
         <ProjectStats />
       </div>
       <About />
+      <TechStack />
       <Projects />
     </main>
   )

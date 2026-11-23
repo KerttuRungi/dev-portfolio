@@ -25,6 +25,34 @@ export const projectStats = [
 export const about =
   "I am a full-stack web developer who enjoys turning rough ideas into reliable, well-crafted products. I care about clean interfaces, maintainable code and the details that make software pleasant to use.";
 
+// Placeholder copy from the design, to be replaced
+export const aboutPerspective = {
+  title: ["The", "Perspective"],
+  paragraphs: [
+    "Good design starts with curiosity. I look for the story behind a problem, then turn complexity into something clear, useful and human.",
+    "A balance of bold ideas and thoughtful choices — with people at the centre.",
+  ],
+};
+
+export const aboutTimeline = [
+  {
+    year: "2024",
+    title: ["The", "Process"],
+    paragraphs: [
+      "Explore, make, refine. I move from questions and early sketches to layouts and prototypes, testing ideas as they take shape.",
+      "Collaboration keeps the work honest. Every iteration is a chance to make it better.",
+    ],
+  },
+  {
+    year: "2026",
+    title: ["The", "Details"],
+    paragraphs: [
+      "The small things shape the whole experience. Typography, rhythm and interaction work together to make a design feel considered.",
+      "Clear systems. Purposeful choices. A consistent thread from the first idea to the final touch.",
+    ],
+  },
+];
+
 export const career = [
   {
     role: "Full-stack developer",
@@ -33,6 +61,31 @@ export const career = [
   },
   { role: "Web developer", company: "Company name", period: "2022 — 2024" },
   { role: "Junior developer", company: "Company name", period: "2020 — 2022" },
+];
+
+export const techStack = [
+  {
+    category: "Frontend",
+    items: ["React", "TypeScript", "Next.js", "Vite", "Tailwind CSS"],
+  },
+  {
+    category: "Backend",
+    items: ["ASP.NET Core", ".NET 8", "FastAPI", "Node.js"],
+  },
+  {
+    category: "Data",
+    items: [
+      "PostgreSQL",
+      "SQL Server",
+      "Entity Framework Core",
+      "SQLModel",
+      "Alembic",
+    ],
+  },
+  {
+    category: "Tooling",
+    items: ["Git", "GitHub Actions", "Jest", "pytest"],
+  },
 ];
 
 export type Project = {
