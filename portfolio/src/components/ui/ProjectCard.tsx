@@ -19,30 +19,38 @@ export default function ProjectCard({
 }: ProjectCardProps) {
   return (
     <li className="relative">
+      {/* clothes rail the hangers hook onto */}
       <span
         aria-hidden="true"
-        className="absolute left-[-100vw] top-4 h-1 w-[200vw] bg-woodsmoke"
+        className="absolute left-[-100vw] top-4 h-[2px] w-[200vw] bg-au-chico"
       />
       <Reveal direction={direction} delay={delay} className="relative">
-        <Link to={`/projects/${slug}`} className="block">
-          <article className="relative">
+        <Link
+          to={`/projects/${slug}`}
+          className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-au-chico"
+        >
+          <article className="origin-top motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out group-hover:rotate-[1.5deg]">
             <img src={hanger} alt="" className="relative block h-auto w-full" />
-            <div className="flex aspect-square flex-col justify-between gap-3 overflow-hidden rounded-2xl border-4 border-woodsmoke bg-ecru-white p-5">
-              <p className="text-sm leading-snug">{description}</p>
+            <div className="flex aspect-square flex-col justify-between gap-5 overflow-hidden border border-tuatara bg-woodsmoke p-6 transition-colors duration-300 group-hover:border-au-chico">
+              <p className="text-[17px] leading-[1.5] text-ecru-white">
+                {description}
+              </p>
               <ul className="flex flex-wrap gap-1.5">
                 {tech.map((t) => (
                   <li
                     key={t}
-                    className="rounded-full border border-woodsmoke px-2 py-0.5 text-xs font-medium"
+                    className="border border-tuatara px-2 py-1 text-[11px] font-medium uppercase tracking-[0.1em] text-au-chico"
                   >
                     {t}
                   </li>
                 ))}
               </ul>
             </div>
-            <footer className="flex items-center justify-between pt-3">
-              <h3 className="text-lg font-semibold">{title}</h3>
-              <span className="text-sm uppercase tracking-[0.08em] text-soya-bean">
+            <footer className="flex items-baseline justify-between gap-4 pt-4">
+              <h3 className="text-[24.65px] font-black uppercase leading-none tracking-[-0.03em] text-merino transition-colors duration-300 group-hover:text-pink-lace">
+                {title}
+              </h3>
+              <span className="text-[12.5px] font-medium uppercase tracking-[0.1em] text-au-chico">
                 {year}
               </span>
             </footer>

@@ -1,3 +1,19 @@
+import type { IconType } from "react-icons";
+import { DiMsqlServer } from "react-icons/di";
+import {
+  SiDotnet,
+  SiFastapi,
+  SiGit,
+  SiGithubactions,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiPostgresql,
+  SiReact,
+  SiTailwindcss,
+  SiTypescript,
+  SiVite,
+} from "react-icons/si";
+
 export const navLinks = [
   { label: "Contents", href: "/#top" },
   { label: "Profile", href: "/#profile" },
@@ -63,29 +79,23 @@ export const career = [
   { role: "Junior developer", company: "Company name", period: "2020 — 2022" },
 ];
 
-export const techStack = [
-  {
-    category: "Frontend",
-    items: ["React", "TypeScript", "Next.js", "Vite", "Tailwind CSS"],
-  },
-  {
-    category: "Backend",
-    items: ["ASP.NET Core", ".NET 8", "FastAPI", "Node.js"],
-  },
-  {
-    category: "Data",
-    items: [
-      "PostgreSQL",
-      "SQL Server",
-      "Entity Framework Core",
-      "SQLModel",
-      "Alembic",
-    ],
-  },
-  {
-    category: "Tooling",
-    items: ["Git", "GitHub Actions", "Jest", "pytest"],
-  },
+// Placeholder copy from the design, to be replaced
+export const technicalSkillsIntro =
+  "Good design starts with curiosity. I look for the story behind a problem, then turn complexity into something clear, useful and human.";
+
+export const technicalSkills: { name: string; icon: IconType }[] = [
+  { name: "React", icon: SiReact },
+  { name: "Next.js", icon: SiNextdotjs },
+  { name: "TypeScript", icon: SiTypescript },
+  { name: "Tailwind CSS", icon: SiTailwindcss },
+  { name: "Vite", icon: SiVite },
+  { name: ".NET", icon: SiDotnet },
+  { name: "FastAPI", icon: SiFastapi },
+  { name: "Node.js", icon: SiNodedotjs },
+  { name: "PostgreSQL", icon: SiPostgresql },
+  { name: "SQL Server", icon: DiMsqlServer },
+  { name: "Git", icon: SiGit },
+  { name: "GitHub Actions", icon: SiGithubactions },
 ];
 
 export type Project = {

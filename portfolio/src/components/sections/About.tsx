@@ -42,39 +42,55 @@ export default function About() {
       {/* page spine: sits exactly in the middle of the page */}
       <span
         aria-hidden="true"
-        className="absolute inset-y-0 left-1/2 hidden w-px bg-timeline-line md:block"
+        className="absolute inset-y-0 left-1/2 hidden w-px bg-timeline-line lg:block"
       />
 
-      <div className="grid content-start gap-16 pb-32 pl-[calc(clamp(64px,11.5vw,220px)+24px)] pr-6 pt-[197px] md:grid-cols-2 md:gap-0 md:px-0">
-        <Reveal direction="up">
-          <div className="flex max-w-[394px] flex-col gap-7 md:pl-[calc(clamp(64px,11.5vw,220px)+6vw)]">
-            <Title lines={aboutPerspective.title} />
-            <Copy paragraphs={aboutPerspective.paragraphs} />
-          </div>
-        </Reveal>
+      <div className="grid content-start gap-16 pb-32 pl-[calc(clamp(64px,11.5vw,220px)+24px)] pr-6 pt-[clamp(120px,10.3vw,197px)] lg:grid-cols-2 lg:gap-0 lg:px-0">
+        {/* padding lives on the wrapper and the width cap on the content, so the copy keeps its width on wide screens */}
+        <div className="lg:pl-[calc(clamp(64px,11.5vw,220px)+4vw)] lg:pr-[4vw]">
+          <Reveal direction="up">
+            <div className="flex max-w-[clamp(394px,24vw,520px)] flex-col gap-7">
+              <Title lines={aboutPerspective.title} />
+              <Copy paragraphs={aboutPerspective.paragraphs} />
+            </div>
+          </Reveal>
+        </div>
 
-        <div className="relative md:pl-[34px]">
-          <ol className="grid gap-16 md:grid-cols-2 md:gap-[82px]">
+        <div className="relative lg:pl-[clamp(34px,2.6vw,56px)] lg:pr-[4vw]">
+          {/* one continuous line from the spine to the page edge, so the points always connect */}
+          <span
+            aria-hidden="true"
+            className="absolute left-0 right-0 top-[48px] hidden h-px bg-au-chico lg:block"
+          />
+          <ol className="relative grid gap-16 lg:grid-cols-2 lg:gap-[clamp(48px,4.3vw,96px)]">
+            {/* below lg the timeline runs vertically down the left, through each point */}
+            <span
+              aria-hidden="true"
+              className="absolute bottom-0 left-[13.5px] top-[14px] w-px bg-au-chico lg:hidden"
+            />
             {aboutTimeline.map((item, i) => (
-              <li key={item.year} className="relative max-w-[394px]">
+              <li key={item.year} className="relative max-w-[clamp(394px,24vw,520px)] pl-12 lg:pl-0">
                 <Reveal direction="up" delay={150 * (i + 1)}>
-                  <div className="relative mb-20 hidden h-7 md:block">
-                    <p className="absolute -top-[4px] left-0 text-[24.65px] font-black uppercase leading-none tracking-[-0.03em] text-white">
+                  <div className="relative mb-16 hidden h-[62px] lg:block">
+                    <p className="text-[24.65px] font-black uppercase leading-none tracking-[-0.03em] text-white">
                       {item.year}
                     </p>
-                    <span
-                      aria-hidden="true"
-                      className="absolute left-0 top-[13px] h-px w-[calc(100%+82px)] bg-au-chico"
-                    />
                     <img
                       src={timelinePoint}
                       alt=""
-                      className="absolute left-0 top-[28px] size-7 -translate-y-1/2"
+                      className="absolute left-0 top-[48px] size-7 -translate-y-1/2"
                     />
                   </div>
-                  <p className="mb-4 text-[24.65px] font-black leading-none tracking-[-0.03em] text-white md:hidden">
-                    {item.year}
-                  </p>
+                  <div className="relative mb-6 lg:hidden">
+                    <img
+                      src={timelinePoint}
+                      alt=""
+                      className="absolute -left-12 top-1/2 size-7 -translate-y-1/2"
+                    />
+                    <p className="text-[24.65px] font-black uppercase leading-none tracking-[-0.03em] text-white">
+                      {item.year}
+                    </p>
+                  </div>
                   <div className="flex flex-col gap-7">
                     <Title lines={item.title} />
                     <span aria-hidden="true" className="h-[2px] w-[52px] bg-au-chico" />
