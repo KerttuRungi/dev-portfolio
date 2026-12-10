@@ -4,14 +4,16 @@ import { projectStats } from '../../data/content'
 
 export default function ProjectStats() {
   return (
-    <section className="border-y-[3px]">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+    <section aria-label="At a glance" className="page-x pb-16 sm:pb-20">
+      <ul className="grid grid-cols-2 gap-x-6 lg:grid-cols-4 lg:gap-x-10">
         {projectStats.map((stat, i) => (
-          <Reveal key={i} direction="up" delay={i * 120}>
-            <StatItem {...stat} />
-          </Reveal>
+          <li key={stat.label}>
+            <Reveal direction="up" delay={i * 100} className="h-full">
+              <StatItem {...stat} />
+            </Reveal>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   )
 }
