@@ -1,28 +1,29 @@
 import ProjectCard from '../ui/ProjectCard'
-import Reveal from '../ui/Reveal'
+import SectionHeading from '../ui/SectionHeading'
 import { projects } from '../../data/content'
 
 export default function Projects() {
   return (
-    <section
-      id="work"
-      className="overflow-hidden border-b-[3px] border-woodsmoke bg-woodsmoke pb-32 pt-24 text-ecru-white md:pt-[120px]"
-    >
-      <Reveal direction="left">
-        <h2 className="display-text px-6 text-[clamp(56px,7.66vw,147px)] leading-[1.1] tracking-[-0.066em] text-merino md:px-[4.3vw]">
-          Projects
-        </h2>
-      </Reveal>
-      <ul className="mt-20 grid grid-cols-1 gap-x-14 gap-y-20 px-6 sm:grid-cols-2 md:px-[4.3vw] lg:grid-cols-4">
-        {projects.map((project, i) => (
-          <ProjectCard
-            key={project.slug}
-            {...project}
-            delay={i * 150}
-            direction="left"
-          />
-        ))}
-      </ul>
+    <section id="work" aria-labelledby="work-title" className="overflow-hidden border-t border-line">
+      <div className="page-x py-24 lg:py-32">
+        <SectionHeading
+          index="03"
+          label="Work"
+          title="Projects"
+          id="work-title"
+          aside={
+            <p className="text-lg leading-[1.7] text-muted">
+              A selection of things I&rsquo;ve built, from a thesis project to full-stack side projects.
+              Pick one off the rail for the details.
+            </p>
+          }
+        />
+        <ul className="mt-16 grid grid-cols-1 gap-x-8 gap-y-16 sm:grid-cols-2 lg:mt-24 lg:grid-cols-3 lg:gap-x-10">
+          {projects.map((project, i) => (
+            <ProjectCard key={project.slug} {...project} index={i} delay={i * 120} />
+          ))}
+        </ul>
+      </div>
     </section>
   )
 }

@@ -2,11 +2,11 @@ type StatItemProps = { count: string; label: string }
 
 export default function StatItem({ count, label }: StatItemProps) {
   return (
-    <div className="flex items-baseline gap-4 px-10 py-5">
-      <span className="display-text text-[clamp(48px,5vw,95px)] leading-none tracking-[-0.055em] text-au-chico">
+    <div className="group flex h-full flex-col gap-3 border-t border-line py-6 transition-colors duration-500 hover:border-accent sm:py-8">
+      <span className="display-text text-[clamp(2.5rem,4.5vw,4.25rem)] text-fg transition-colors duration-500 group-hover:text-primary">
         {count}
       </span>
-      <span className="text-[clamp(22px,2.2vw,42.9px)] text-au-chico">{label}</span>
+      <span className="label-text text-muted">{label}</span>
     </div>
   )
 }

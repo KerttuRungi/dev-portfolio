@@ -30,13 +30,6 @@ export const socials = [
   { label: "LinkedIn", href: "https://www.linkedin.com/" },
 ];
 
-export const projectStats = [
-  { count: "01", label: "projects" },
-  { count: "02", label: "projects" },
-  { count: "03", label: "projects" },
-  { count: "04", label: "projects" },
-];
-
 // Placeholder copy, to be replaced
 export const about =
   "I am a full-stack web developer who enjoys turning rough ideas into reliable, well-crafted products. I care about clean interfaces, maintainable code and the details that make software pleasant to use.";
@@ -83,19 +76,23 @@ export const career = [
 export const technicalSkillsIntro =
   "Good design starts with curiosity. I look for the story behind a problem, then turn complexity into something clear, useful and human.";
 
-export const technicalSkills: { name: string; icon: IconType }[] = [
-  { name: "React", icon: SiReact },
-  { name: "Next.js", icon: SiNextdotjs },
-  { name: "TypeScript", icon: SiTypescript },
-  { name: "Tailwind CSS", icon: SiTailwindcss },
-  { name: "Vite", icon: SiVite },
-  { name: ".NET", icon: SiDotnet },
-  { name: "FastAPI", icon: SiFastapi },
-  { name: "Node.js", icon: SiNodedotjs },
-  { name: "PostgreSQL", icon: SiPostgresql },
-  { name: "SQL Server", icon: DiMsqlServer },
-  { name: "Git", icon: SiGit },
-  { name: "GitHub Actions", icon: SiGithubactions },
+export type SkillGroup = "Frontend" | "Backend" | "Data" | "Tooling";
+
+export const skillGroups: SkillGroup[] = ["Frontend", "Backend", "Data", "Tooling"];
+
+export const technicalSkills: { name: string; icon: IconType; group: SkillGroup }[] = [
+  { name: "React", icon: SiReact, group: "Frontend" },
+  { name: "Next.js", icon: SiNextdotjs, group: "Frontend" },
+  { name: "TypeScript", icon: SiTypescript, group: "Frontend" },
+  { name: "Tailwind CSS", icon: SiTailwindcss, group: "Frontend" },
+  { name: "Vite", icon: SiVite, group: "Frontend" },
+  { name: ".NET", icon: SiDotnet, group: "Backend" },
+  { name: "FastAPI", icon: SiFastapi, group: "Backend" },
+  { name: "Node.js", icon: SiNodedotjs, group: "Backend" },
+  { name: "PostgreSQL", icon: SiPostgresql, group: "Data" },
+  { name: "SQL Server", icon: DiMsqlServer, group: "Data" },
+  { name: "Git", icon: SiGit, group: "Tooling" },
+  { name: "GitHub Actions", icon: SiGithubactions, group: "Tooling" },
 ];
 
 export type Project = {
@@ -168,5 +165,18 @@ export const projects: Project[] = [
       "The API serves recipes to the site and runs locally on port 9090.",
     ],
     repo: "https://github.com/KerttuRungi/RecipeBlog",
+  },
+];
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+// Derived from the data above so the numbers stay true as content changes
+export const projectStats = [
+  { count: pad(projects.length), label: "Selected projects" },
+  { count: pad(technicalSkills.length), label: "Tools in my stack" },
+  { count: "01", label: "Thesis project" },
+  {
+    count: String(Math.max(...projects.map((p) => Number(p.year)))),
+    label: "Latest release",
   },
 ];

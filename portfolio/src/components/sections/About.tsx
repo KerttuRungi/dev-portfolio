@@ -1,10 +1,9 @@
 import Reveal from '../ui/Reveal'
-import timelinePoint from '../../assets/timeline-point.svg'
 import { aboutPerspective, aboutTimeline } from '../../data/content'
 
 function Title({ lines }: { lines: string[] }) {
   return (
-    <h3 className="text-[clamp(34px,3.4vw,48px)] font-extrabold uppercase leading-none tracking-[-0.04em] text-pink-lace">
+    <h3 className="text-[clamp(1.75rem,2.6vw,2.5rem)] font-extrabold uppercase leading-[1.02] tracking-[-0.04em] text-fg">
       {lines.map((line) => (
         <span key={line} className="block">
           {line}
@@ -16,7 +15,7 @@ function Title({ lines }: { lines: string[] }) {
 
 function Copy({ paragraphs }: { paragraphs: string[] }) {
   return (
-    <div className="flex flex-col gap-[18px] text-[17px] leading-[1.5] text-ecru-white lg:text-[20.8px]">
+    <div className="flex flex-col gap-4 text-[1.0625rem] leading-[1.7] text-muted">
       {paragraphs.map((p) => (
         <p key={p}>{p}</p>
       ))}
@@ -26,74 +25,59 @@ function Copy({ paragraphs }: { paragraphs: string[] }) {
 
 export default function About() {
   return (
-    <section
-      id="profile"
-      className="relative min-h-[1024px] border-b-[3px] border-woodsmoke bg-woodsmoke text-ecru-white"
-    >
+    <section id="profile" aria-labelledby="profile-title" className="relative overflow-hidden border-t border-line">
+      {/* pink band with the rotated "About me", the signature element of the page */}
       <div
         aria-hidden="true"
-        className="absolute inset-y-0 left-0 w-[clamp(64px,11.5vw,220px)] overflow-hidden bg-pink-lace"
+        className="absolute inset-y-0 left-0 hidden w-[clamp(5rem,9vw,9.5rem)] bg-primary md:block"
       >
-        <span className="display-text absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rotate-180 whitespace-nowrap text-[clamp(56px,9.5vw,183px)] leading-[1.1] tracking-[-0.066em] text-woodsmoke [writing-mode:vertical-rl]">
+        <span className="display-text absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rotate-180 whitespace-nowrap text-[clamp(4rem,7.6vw,8rem)] tracking-[-0.06em] text-canvas [writing-mode:vertical-rl]">
           About me
         </span>
       </div>
 
-      {/* page spine: sits exactly in the middle of the page */}
-      <span
-        aria-hidden="true"
-        className="absolute inset-y-0 left-1/2 hidden w-px bg-timeline-line lg:block"
-      />
+      <div className="page-x py-24 md:pl-[calc(clamp(5rem,9vw,9.5rem)+2.5rem)] lg:py-32 lg:pl-[calc(clamp(5rem,9vw,9.5rem)+4rem)]">
+        {/* the pink band already reads "About me" on wider screens, so the big title only shows on phones */}
+        <Reveal direction="none">
+          <p className="label-text flex items-center gap-3 text-accent">
+            <span>01</span>
+            <span aria-hidden="true" className="h-px w-10 bg-accent" />
+            <span className="text-muted">Profile</span>
+          </p>
+        </Reveal>
+        <h2 id="profile-title" className="display-text mt-5 text-[clamp(2.75rem,7.5vw,7rem)] text-primary md:sr-only">
+          About me
+        </h2>
 
-      <div className="grid content-start gap-16 pb-32 pl-[calc(clamp(64px,11.5vw,220px)+24px)] pr-6 pt-[clamp(120px,10.3vw,197px)] lg:grid-cols-2 lg:gap-0 lg:px-0">
-        {/* padding lives on the wrapper and the width cap on the content, so the copy keeps its width on wide screens */}
-        <div className="lg:pl-[calc(clamp(64px,11.5vw,220px)+4vw)] lg:pr-[4vw]">
+        <div className="mt-14 grid gap-16 md:mt-12 lg:mt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
           <Reveal direction="up">
-            <div className="flex max-w-[clamp(394px,24vw,520px)] flex-col gap-7">
+            <div className="flex max-w-[34rem] flex-col gap-6 lg:sticky lg:top-28">
               <Title lines={aboutPerspective.title} />
-              <Copy paragraphs={aboutPerspective.paragraphs} />
+              <span aria-hidden="true" className="h-0.5 w-12 bg-accent" />
+              <div className="text-lg leading-[1.7] text-fg [&_p+p]:mt-4 [&_p+p]:text-muted">
+                {aboutPerspective.paragraphs.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
             </div>
           </Reveal>
-        </div>
 
-        <div className="relative lg:pl-[clamp(34px,2.6vw,56px)] lg:pr-[4vw]">
-          {/* one continuous line from the spine to the page edge, so the points always connect */}
-          <span
-            aria-hidden="true"
-            className="absolute left-0 right-0 top-[48px] hidden h-px bg-au-chico lg:block"
-          />
-          <ol className="relative grid gap-16 lg:grid-cols-2 lg:gap-[clamp(48px,4.3vw,96px)]">
-            {/* below lg the timeline runs vertically down the left, through each point */}
-            <span
-              aria-hidden="true"
-              className="absolute bottom-0 left-[13.5px] top-[14px] w-px bg-au-chico lg:hidden"
-            />
+          <ol className="relative grid gap-14 sm:grid-cols-2 sm:gap-10 lg:gap-14">
+            {/* horizontal rail on wider screens, vertical on phones */}
+            <span aria-hidden="true" className="absolute inset-x-0 top-[2.6rem] hidden h-px bg-line sm:block" />
+            <span aria-hidden="true" className="absolute bottom-0 left-[0.4375rem] top-2 w-px bg-line sm:hidden" />
             {aboutTimeline.map((item, i) => (
-              <li key={item.year} className="relative max-w-[clamp(394px,24vw,520px)] pl-12 lg:pl-0">
+              <li key={item.year} className="group relative pl-10 sm:pl-0">
                 <Reveal direction="up" delay={150 * (i + 1)}>
-                  <div className="relative mb-16 hidden h-[62px] lg:block">
-                    <p className="text-[24.65px] font-black uppercase leading-none tracking-[-0.03em] text-white">
-                      {item.year}
-                    </p>
-                    <img
-                      src={timelinePoint}
-                      alt=""
-                      className="absolute left-0 top-[48px] size-7 -translate-y-1/2"
+                  <div className="mb-8 flex items-center gap-4 sm:mb-10 sm:flex-col sm:items-start sm:gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="absolute -left-10 top-1.5 size-3.5 rounded-full border-2 border-canvas bg-primary ring-1 ring-accent transition-transform duration-500 ease-swing group-hover:scale-125 sm:static sm:order-2"
                     />
+                    <p className="label-text text-base! tracking-[0.08em]! text-fg sm:order-1">{item.year}</p>
                   </div>
-                  <div className="relative mb-6 lg:hidden">
-                    <img
-                      src={timelinePoint}
-                      alt=""
-                      className="absolute -left-12 top-1/2 size-7 -translate-y-1/2"
-                    />
-                    <p className="text-[24.65px] font-black uppercase leading-none tracking-[-0.03em] text-white">
-                      {item.year}
-                    </p>
-                  </div>
-                  <div className="flex flex-col gap-7">
+                  <div className="flex flex-col gap-5">
                     <Title lines={item.title} />
-                    <span aria-hidden="true" className="h-[2px] w-[52px] bg-au-chico" />
                     <Copy paragraphs={item.paragraphs} />
                   </div>
                 </Reveal>
@@ -102,13 +86,6 @@ export default function About() {
           </ol>
         </div>
       </div>
-
-      <span
-        aria-hidden="true"
-        className="display-text absolute bottom-10 right-8 text-[clamp(56px,6vw,115px)] leading-none tracking-[-0.055em] text-au-chico md:right-[8.5vw]"
-      >
-        01
-      </span>
     </section>
   )
 }
